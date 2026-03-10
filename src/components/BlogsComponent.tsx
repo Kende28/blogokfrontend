@@ -1,26 +1,37 @@
 import { useEffect, useState } from "react";
 import { Table } from "react-bootstrap";
 
-interface Blogs {
+interface Blog {
   id: number;
   title: string;
   content: string;
-  author: string | null;
-  created_at: Date;
-  updated_at: Date;
+  author: User;
+  created_at: string;
+  updated_at: string;
+}
+
+interface User {
+  id: number;
+  username: string;
+  email: string;
 }
 
 export function BlogsComponent() {
-  const [blogs, setBlogs] = useState<Blogs[]>([]);
+  const [blogs, setBlogs] = useState<Blog[]>([]);
 
   const fetchBlogs = async () => {
-    const res = await fetch("http://localhost:7777/")
-    setBlogs();
+    try {
+      const res = await fetch("http://localhost:7777/blogs");
+      const data = await res.json();
+      setBlogs(data);
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   useEffect(() => {
-    fetchBlogs()
-  }, [])
+    fetchBlogs();
+  }, []);
 
   return (
     <>
@@ -39,21 +50,9 @@ export function BlogsComponent() {
             <tr key={blog.id}>
               <td>{blog.title}</td>
               <td>{blog.content}</td>
-              <td>{blog.author ? blog.author : "Ismeretlen felhasználó"}</td>
-              <td>
-                {blog.created_at.getFullYear +
-                  "." +
-                  blog.created_at.getMonth +
-                  "." +
-                  blog.created_at.getDay}
-              </td>
-              <td>
-                {blog.updated_at.getFullYear +
-                  "." +
-                  blog.updated_at.getMonth +
-                  "." +
-                  blog.updated_at.getDay}
-              </td>
+              <td>{blog.author.username}</td>
+              <td>{blog.created_at}</td>
+              <td>{blog.updated_at}</td>
             </tr>
           ))}
         </tbody>
