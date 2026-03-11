@@ -5,6 +5,7 @@ import { RouterProvider } from "react-router/dom";
 import App from './App';
 import { BlogsComponent } from './components/BlogsComponent';
 import { AdminComponent } from './components/AdminComponent';
+import { ModeratorComponent } from './components/ModeratorComponent';
 
 const router = createBrowserRouter([
   {
@@ -18,6 +19,10 @@ const router = createBrowserRouter([
       {
         path: "/admin",
         Component: AdminComponent
+      },
+      {
+        path: "/moderator",
+        Component: ModeratorComponent
       }
     ]
   }

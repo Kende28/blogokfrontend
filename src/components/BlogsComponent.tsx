@@ -1,16 +1,17 @@
 import { useEffect, useState } from "react";
 import { Table } from "react-bootstrap";
 
-interface Blog {
+export interface Blog {
   id: number;
   title: string;
   content: string;
+  published: boolean
   author: User;
   created_at: string;
   updated_at: string;
 }
 
-interface User {
+export interface User {
   id: number;
   username: string;
   email: string;
@@ -47,14 +48,16 @@ export function BlogsComponent() {
         </thead>
         <tbody>
           {blogs.map((blog) => (
-            <tr key={blog.id}>
+            blog.published? 
+              <tr key={blog.id}>
               <td>{blog.title}</td>
               <td>{blog.content}</td>
               <td>{blog.author.username}</td>
               <td>{blog.created_at}</td>
               <td>{blog.updated_at}</td>
-            </tr>
-          ))}
+              </tr>
+              : ""
+            ))}
         </tbody>
       </Table>
     </>
